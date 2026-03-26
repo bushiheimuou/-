@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>深圳地铁站抽签</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-left"></div>
+  <div class="ambient ambient-right"></div>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Metro Lucky Draw</p>
+      <h1>深圳地铁站随机抽签</h1>
+      <p class="subtitle">包含深圳地铁全部运营站点，外加 1 个特别选项：香港。</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="label">本次抽中</p>
+          <p class="hint">点击按钮，随机决定下一站</p>
+        </div>
+        <div class="count-pill">
+          <span id="station-count">0</span>
+          <span>个目的地</span>
+        </div>
+      </div>
+
+      <div class="result-card" id="result-card">
+        <div class="line line-top"></div>
+        <div class="line line-bottom"></div>
+        <p class="result-tag" id="result-tag">准备就绪</p>
+        <h2 class="station-name" id="station-name">点击开始抽签</h2>
+        <p class="station-district" id="station-district">系统将显示站点名称和所在区域</p>
+      </div>
+
+      <div class="actions">
+        <button class="primary-btn" id="draw-button" type="button">开始抽签</button>
+        <button class="ghost-btn" id="reroll-button" type="button">再来一次</button>
+      </div>
+
+      <div class="history-block">
+        <div class="history-head">
+          <p class="label">最近抽签</p>
+          <p class="hint">保留最近 5 次结果</p>
+        </div>
+        <div class="history-list" id="history-list">
+          <span class="history-empty">还没有抽签记录</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
