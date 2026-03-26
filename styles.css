@@ -1,0 +1,324 @@
+:root {
+  --bg: #08111f;
+  --bg-soft: #101d32;
+  --panel: rgba(11, 22, 39, 0.78);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: #f4f7fb;
+  --muted: rgba(244, 247, 251, 0.72);
+  --accent: #00d1b2;
+  --accent-2: #ff8a3d;
+  --accent-3: #17a8ff;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+  --font-display: "Bahnschrift", "Arial Rounded MT Bold", "Trebuchet MS", "Microsoft YaHei", sans-serif;
+  --font-body: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at top left, rgba(23, 168, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 85% 15%, rgba(255, 138, 61, 0.2), transparent 25%),
+    linear-gradient(145deg, #06101d 0%, #0d1730 46%, #0a1325 100%);
+}
+
+.ambient {
+  position: fixed;
+  z-index: 0;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  filter: blur(16px);
+  opacity: 0.42;
+  pointer-events: none;
+  animation: floatGlow 12s ease-in-out infinite;
+}
+
+.ambient-left {
+  top: -8rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(0, 209, 178, 0.7), transparent 68%);
+}
+
+.ambient-right {
+  right: -9rem;
+  bottom: -11rem;
+  background: radial-gradient(circle, rgba(255, 138, 61, 0.72), transparent 68%);
+  animation-delay: -4s;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2rem;
+  width: min(1040px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 4rem 0 3rem;
+}
+
+.hero {
+  max-width: 42rem;
+}
+
+.eyebrow,
+.label {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.hero h1 {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  line-height: 0.98;
+}
+
+.subtitle,
+.hint,
+.station-district {
+  color: var(--muted);
+}
+
+.subtitle {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  padding: 1.4rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 35%),
+    radial-gradient(circle at top right, rgba(23, 168, 255, 0.12), transparent 24%);
+  pointer-events: none;
+}
+
+.panel-head,
+.actions,
+.history-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.count-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-weight: 700;
+}
+
+#station-count {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: #7ef5d4;
+}
+
+.result-card {
+  position: relative;
+  z-index: 1;
+  margin: 1.2rem 0 1.4rem;
+  padding: 3rem 1.5rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 138, 61, 0.2), transparent 26%),
+    radial-gradient(circle at right bottom, rgba(0, 209, 178, 0.22), transparent 28%),
+    linear-gradient(160deg, rgba(8, 17, 31, 0.96), rgba(14, 27, 48, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.result-card.is-rolling {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 0 0 1px rgba(126, 245, 212, 0.12), 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.line {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+}
+
+.line-top {
+  top: 1rem;
+}
+
+.line-bottom {
+  bottom: 1rem;
+}
+
+.result-tag {
+  margin: 0;
+  color: #ffd2b6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.84rem;
+}
+
+.station-name {
+  margin: 1rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 8vw, 5.4rem);
+  line-height: 1;
+}
+
+.station-district {
+  margin: 0;
+  font-size: clamp(1rem, 2.8vw, 1.3rem);
+}
+
+.actions {
+  gap: 0.9rem;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+  transform: none;
+}
+
+.primary-btn,
+.ghost-btn {
+  min-width: 10rem;
+  padding: 1rem 1.35rem;
+  border-radius: 18px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.primary-btn {
+  color: #08111f;
+  background: linear-gradient(135deg, #7ef5d4, #00d1b2 55%, #17a8ff);
+  box-shadow: 0 12px 30px rgba(0, 209, 178, 0.25);
+}
+
+.ghost-btn {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.history-block {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.5rem;
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.history-chip,
+.history-empty {
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.history-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.history-chip strong {
+  font-size: 1rem;
+}
+
+.history-chip span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.history-empty {
+  color: var(--muted);
+}
+
+@keyframes floatGlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 24px, 0) scale(1.06);
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding-top: 2.6rem;
+  }
+
+  .panel {
+    padding: 1rem;
+    border-radius: 24px;
+  }
+
+  .panel-head,
+  .history-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .result-card {
+    padding: 2.6rem 1rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .ghost-btn {
+    width: 100%;
+  }
+}
